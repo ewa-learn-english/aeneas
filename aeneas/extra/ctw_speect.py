@@ -151,7 +151,7 @@ class CustomTTSWrapper(BaseTTSWrapper):
         audio_sample_rate = int(waveform["samplerate"])
         audio_length = TimeValue(audio.num_samples() / audio_sample_rate)
         audio_format = "pcm16"
-        audio_samples = numpy.fromstring(
+        audio_samples = numpy.frombuffer(
             waveform["samples"],
             dtype=numpy.int16
         ).astype("float64") / 32768
